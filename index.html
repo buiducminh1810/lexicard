@@ -82,7 +82,7 @@ const firebaseConfig={apiKey:"AIzaSyB6HirGh7lFRuBAc-y_wnRrdYSSlBeVNL4",authDomai
 const AI_WORKER_URL="https://lexicard-ai.buiducminh610.workers.dev";
 const $=id=>document.getElementById(id);let auth=null,db=null,user=null,stopCloud=null,words=[],current=0,flipped=false,onlyUnlearned=false,editingId=null,quiz=[],qIndex=0,quizDone=false,chatHistory=[],lastAI="",stats={attempts:0,correct:0};
 const firebaseReady=firebaseConfig.apiKey!=="AIzaSyB6HirGh7lFRuBAc-y_wnRrdYSSlBeVNL4"&&firebaseConfig.projectId!=="lexicard-80a93";
-const aiReady=AI_WORKER_URL.startsWith("https://") && AI_WORKER_URL.includes(".workers.dev");
+const aiReady=AI_WORKER_URL.includes(".workers.dev");
 function showError(m){$("error").textContent=m;$("error").classList.remove("hidden")}function setSync(m){$("sync").textContent="● "+m;$("cloudInfo").textContent=m}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function normalize(s){return String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
